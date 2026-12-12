@@ -1,19 +1,25 @@
 <!-- SPDX-FileCopyrightText: 2026 the Folio Project -->
 <!-- SPDX-License-Identifier: MIT -->
 
-# Folio Suite developer homepage
+# Folio Suite website redirects
 
-This is a small static HTML and CSS homepage for Folio Suite developer resources. It has no build step, framework, external fonts, analytics, CMS, or backend.
+The [Folio Suite website](https://foliosuite.dev/) is maintained in
+[www-folio](https://github.com/Folio-Suite/www-folio). Please make website
+changes and report issues there.
 
-## GitHub Pages
+This repository keeps old `folio-suite.github.io` links working. GitHub Pages
+serves these static files from the root of `main`. Keep Pages enabled and
+leave the custom domain on `www-folio`.
 
-The organization root repository is `Folio-Suite/folio-suite.github.io`, served from the repository root. Publish the default branch with GitHub Pages branch publishing; GitHub Actions are not required. `.nojekyll` keeps Pages from applying Jekyll processing.
+- [Home](https://folio-suite.github.io/) forwards to [foliosuite.dev](https://foliosuite.dev/).
+- `/UndoKit/` and `/UndoKit/latest/` forward to the [current guide](https://foliosuite.dev/documentation/undokit/).
+- The [0.2.0 release](https://github.com/Folio-Suite/UndoKit/releases/tag/0.2.0)
+  links to `/UndoKit/versions/0.2.0/`. Its [destination on foliosuite.dev](https://foliosuite.dev/UndoKit/versions/0.2.0/)
+  currently opens the latest guide. The original 0.2.0 documentation is no longer hosted.
 
-The UndoKit documentation link is `/UndoKit/`, which works at both the organization `github.io` root and the `foliosuite.dev` root. The custom domain is configured in GitHub Pages settings. DNS is managed separately through Porkbun; domain verification and HTTPS must be checked during a cutover.
+The landing pages use immediate HTML redirects with a visible link as a fallback.
+JavaScript preserves query strings and fragments. For old UndoKit topic bookmarks,
+`404.html` tries the same topic in the current guide. Unrelated paths stay on the error page.
 
-## Files
-
-- `index.html` — accessible, responsive homepage and project links.
-- `style.css` — local presentation; system fonts only.
-- `.nojekyll` — disables Jekyll processing on GitHub Pages.
-- `LICENSE` — MIT license.
+The repository is archived to keep these redirects stable. Unarchive it before
+changing a redirect, then verify the deployed links before archiving it again.

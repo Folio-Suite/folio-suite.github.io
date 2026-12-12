@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 the Folio Project -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Folio Suite</title>
+  <script>
+    // Only forward former UndoKit topic URLs. Other projects own their paths.
+    const topic = location.pathname.match(/^\/UndoKit\/(?:latest\/|versions\/0\.2\.0\/)?(documentation\/undokit(?:\/.*)?)$/);
+    if (topic) {
+      location.replace('https://foliosuite.dev/' + topic[1] + location.search + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p>Visit <a href="https://foliosuite.dev/">Folio Suite</a> or browse the
+    <a href="https://foliosuite.dev/documentation/undokit/">current UndoKit documentation</a>.</p>
+</body>
+</html>
